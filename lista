@@ -1,0 +1,532 @@
+Exercício 1 (Fácil) - Lista de Cores  
+Crie uma lista (ArrayList) de 5 cores e exiba todas usando o laço for-each.
+
+Tarefas:
+
+Importar java.util.ArrayList
+Criar um ArrayList<String> chamado cores
+Adicionar 5 cores 
+Exibir todas as cores usando for (String cor : cores)
+
+import java.util.ArrayList;
+
+public class Exercicio1 {
+    public static void main(String[] args) {
+        ArrayList<String> cores = new ArrayList<>();
+
+        // Adicionando 5 cores
+        cores.add("Azul");
+        cores.add("Verde");
+        cores.add("Vermelho");
+        cores.add("Amarelo");
+        cores.add("Roxo");
+
+        // Exibindo usando for-each
+        System.out.println("Cores na lista:");
+        for (String cor : cores) {
+            System.out.println(cor);
+        }
+    }
+}
+
+
+
+Exercício 2 (Fácil) - Soma de Números
+Crie um programa que adiciona os números de 1 a 10 em uma lista e depois calcula e exibe a soma total.
+
+Tarefas:
+
+Criar um ArrayList<Integer>
+Adicionar os números de 1 a 10 usando um laço for
+Calcular a soma percorrendo a lista
+Exibir: "A soma dos números é: X"
+
+
+import java.util.ArrayList;
+
+public class Exercicio2 {
+    public static void main(String[] args) {
+        ArrayList<Integer> numeros = new ArrayList<>();
+        int soma = 0;
+
+        // Adicionando números de 1 a 10
+        for (int i = 1; i <= 10; i++) {
+            numeros.add(i);
+        }
+
+        // Calculando a soma
+        for (Integer num : numeros) {
+            soma += num;
+        }
+
+        System.out.println("A soma dos números é: " + soma);
+    }
+}
+
+
+Exercício 3 (Médio) - Cadastro até "fim"
+Faça um programa que recebe nomes do usuário (via Scanner) até que ele digite "fim". Depois exiba todos os nomes cadastrados.
+
+Tarefas:
+
+Criar um ArrayList<String> para armazenar os nomes
+Usar um laço while (true) para ler nomes
+Se o usuário digitar "fim", interromper o laço com break
+Caso contrário, adicionar o nome à lista
+Após sair, exibir todos os nomes (um por linha)
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Exercicio3 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<String> nomes = new ArrayList<>();
+
+        System.out.println("Digite nomes para cadastrar (ou 'fim' para encerrar):");
+
+        while (true) {
+            System.out.print("Nome: ");
+            String entrada = scanner.nextLine();
+
+            if (entrada.equalsIgnoreCase("fim")) {
+                break;
+            }
+
+            nomes.add(entrada);
+        }
+
+        System.out.println("\nNomes cadastrados:");
+        for (String nome : nomes) {
+            System.out.println(nome);
+        }
+
+        scanner.close();
+    }
+}
+
+
+
+Exercício 4 (Médio) - Removendo números pequenos
+Crie uma lista de números inteiros e remova todos os números menores que 10.
+
+Tarefas:
+
+Criar uma lista com os valores: 5, 15, 3, 20, 8, 25, 2, 30
+Percorrer a lista (cuidado com a remoção durante iteração)
+Remover todos os elementos que são menores que 10
+Exibir a lista antes e depois da remoção
+Dica: Para remover durante iteração, percorra a lista de trás para frente:
+
+
+import java.util.ArrayList;
+import java.util.Arrays;
+
+public class Exercicio4 {
+    public static void main(String[] args) {
+        // Inicializando a lista de forma mutável
+        ArrayList<Integer> numeros = new ArrayList<>(Arrays.asList(5, 15, 3, 20, 8, 25, 2, 30));
+
+        System.out.println("Lista antes da remoção: " + numeros);
+
+        // Percorrendo de trás para frente para remover com segurança
+        for (int i = numeros.size() - 1; i >= 0; i--) {
+            if (numeros.get(i) < 10) {
+                numeros.remove(i);
+            }
+        }
+
+        System.out.println("Lista depois da remoção: " + numeros);
+    }
+}
+
+
+Exercício 5 (Médio/Difícil) - Cadastro de Produtos
+Faça um cadastro de produtos com nome e preço. Depois calcule o valor total do carrinho.
+
+Tarefas:
+
+Criar um ArrayList<String> para os nomes dos produtos
+Criar um ArrayList<Double> para os preços dos produtos
+Adicionar pelo menos 3 produtos manualmente (ou via teclado)
+Calcular o valor total do carrinho (soma dos preços)
+Exibir um relatório:
+Produto 1: [nome] - R$ [preço]
+Produto 2: [nome] - R$ [preço]
+...
+Total: R$ [soma]
+
+
+import java.util.ArrayList;
+
+public class Exercicio5 {
+    public static void main(String[] args) {
+        ArrayList<String> nomes = new ArrayList<>();
+        ArrayList<Double> precos = new ArrayList<>();
+
+        // Adicionando produtos manualmente
+        nomes.add("Teclado");
+        precos.add(150.00);
+
+        nomes.add("Mouse");
+        precos.add(80.50);
+
+        nomes.add("Monitor");
+        precos.add(1200.00);
+
+        double total = 0.0;
+        
+        System.out.println("=== Relatório de Compras ===");
+        for (int i = 0; i < nomes.size(); i++) {
+            System.out.printf("Produto %d: %s - R$ %.2f\n", (i + 1), nomes.get(i), precos.get(i));
+            total += precos.get(i);
+        }
+
+        System.out.printf("Total: R$ %.2f\n", total);
+    }
+}
+
+
+
+
+
+Exercício 6 (Difícil) - Agenda de Contatos
+Crie uma agenda de contatos onde cada contato tem nome e telefone. Permita as operações:
+
+Adicionar contato
+Buscar contato (por nome)
+Remover contato (por nome)
+Listar todos os contatos
+Sair
+Tarefas:
+
+Criar dois ArrayLists: nomes e telefones (mesmo índice para o mesmo contato)
+Usar um menu com do-while e switch-case
+Implementar cada opção:
+Adicionar: pedir nome e telefone, adicionar às listas
+Buscar: pedir nome, procurar e exibir telefone
+Remover: pedir nome, encontrar a posição e remover das duas listas
+Listar: exibir todos os contatos (número, nome, telefone)
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Exercicio6 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<String> nomes = new ArrayList<>();
+        ArrayList<String> telefones = new ArrayList<>();
+        int opcao;
+
+        do {
+            System.out.println("\n--- Agenda de Contatos ---");
+            System.out.println("1. Adicionar contato");
+            System.out.println("2. Buscar contato");
+            System.out.println("3. Remover contato");
+            System.out.println("4. Listar todos");
+            System.out.println("5. Sair");
+            System.out.print("Escolha uma opção: ");
+            opcao = scanner.nextInt();
+            scanner.nextLine(); // Consumir a quebra de linha
+
+            switch (opcao) {
+                case 1:
+                    System.out.print("Nome: ");
+                    nomes.add(scanner.nextLine());
+                    System.out.print("Telefone: ");
+                    telefones.add(scanner.nextLine());
+                    System.out.println("Contato adicionado!");
+                    break;
+                case 2:
+                    System.out.print("Digite o nome para buscar: ");
+                    String nomeBusca = scanner.nextLine();
+                    int indexBusca = nomes.indexOf(nomeBusca);
+                    if (indexBusca != -1) {
+                        System.out.println("Telefone de " + nomeBusca + ": " + telefones.get(indexBusca));
+                    } else {
+                        System.out.println("Contato não encontrado.");
+                    }
+                    break;
+                case 3:
+                    System.out.print("Digite o nome para remover: ");
+                    String nomeRemover = scanner.nextLine();
+                    int indexRemover = nomes.indexOf(nomeRemover);
+                    if (indexRemover != -1) {
+                        nomes.remove(indexRemover);
+                        telefones.remove(indexRemover);
+                        System.out.println("Contato removido com sucesso.");
+                    } else {
+                        System.out.println("Contato não encontrado.");
+                    }
+                    break;
+                case 4:
+                    if (nomes.isEmpty()) {
+                        System.out.println("A agenda está vazia.");
+                    } else {
+                        System.out.println("Lista de Contatos:");
+                        for (int i = 0; i < nomes.size(); i++) {
+                            System.out.println((i + 1) + ". " + nomes.get(i) + " - " + telefones.get(i));
+                        }
+                    }
+                    break;
+                case 5:
+                    System.out.println("Saindo...");
+                    break;
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 5);
+
+        scanner.close();
+    }
+}
+
+
+
+
+Exercício 7 (Desafio) - Gerenciador de Tarefas com Prioridade
+Crie um gerenciador de tarefas onde cada tarefa tem descrição (String) e prioridade (1 = Alta, 2 = Média, 3 = Baixa).
+
+Tarefas:
+
+Criar duas listas: descricoes (String) e prioridades (Integer)
+Implementar as operações:
+Adicionar tarefa (descrição + prioridade)
+Listar tarefas por prioridade (primeiro as prioridade 1, depois 2, depois 3)
+Marcar tarefa como concluída (remover da lista)
+Sair
+
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Exercicio7 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<String> descricoes = new ArrayList<>();
+        ArrayList<Integer> prioridades = new ArrayList<>();
+        int opcao;
+
+        do {
+            System.out.println("\n--- Gerenciador de Tarefas ---");
+            System.out.println("1. Adicionar tarefa");
+            System.out.println("2. Listar tarefas por prioridade");
+            System.out.println("3. Marcar tarefa como concluída");
+            System.out.println("4. Sair");
+            System.out.print("Escolha: ");
+            opcao = scanner.nextInt();
+            scanner.nextLine(); 
+
+            switch (opcao) {
+                case 1:
+                    System.out.print("Descrição da tarefa: ");
+                    descricoes.add(scanner.nextLine());
+                    System.out.print("Prioridade (1-Alta, 2-Média, 3-Baixa): ");
+                    prioridades.add(scanner.nextInt());
+                    System.out.println("Tarefa adicionada!");
+                    break;
+                case 2:
+                    if (descricoes.isEmpty()) {
+                        System.out.println("Nenhuma tarefa pendente.");
+                    } else {
+                        System.out.println("Tarefas Pendentes:");
+                        for (int p = 1; p <= 3; p++) { // Itera pelas prioridades 1, 2 e 3
+                            for (int i = 0; i < descricoes.size(); i++) {
+                                if (prioridades.get(i) == p) {
+                                    System.out.println("[Prioridade " + p + "] " + descricoes.get(i));
+                                }
+                            }
+                        }
+                    }
+                    break;
+                case 3:
+                    System.out.print("Descrição da tarefa concluída: ");
+                    String tarefaConcluida = scanner.nextLine();
+                    int index = descricoes.indexOf(tarefaConcluida);
+                    if (index != -1) {
+                        descricoes.remove(index);
+                        prioridades.remove(index);
+                        System.out.println("Tarefa concluída e removida!");
+                    } else {
+                        System.out.println("Tarefa não encontrada.");
+                    }
+                    break;
+                case 4:
+                    System.out.println("Encerrando o gerenciador...");
+                    break;
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 4);
+
+        scanner.close();
+    }
+}
+
+
+Exercício 8 (Desafio) - Remover Duplicatas
+Crie um programa que recebe números do usuário até que ele digite 0 e armazena todos em uma lista. Depois, remova todos os números duplicados, mantendo apenas a primeira ocorrência de cada número.
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Exercicio8 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Integer> numeros = new ArrayList<>();
+
+        System.out.println("Digite números inteiros (0 para parar):");
+        while (true) {
+            int num = scanner.nextInt();
+            if (num == 0) break;
+            numeros.add(num);
+        }
+
+        System.out.println("Lista original: " + numeros);
+
+        // Removendo duplicatas (mantendo apenas a primeira ocorrência)
+        ArrayList<Integer> listaSemDuplicatas = new ArrayList<>();
+        for (Integer num : numeros) {
+            if (!listaSemDuplicatas.contains(num)) {
+                listaSemDuplicatas.add(num);
+            }
+        }
+        
+        // Atualizando a lista original para os novos valores
+        numeros.clear();
+        numeros.addAll(listaSemDuplicatas);
+
+        System.out.println("Lista sem duplicatas: " + numeros);
+        scanner.close();
+    }
+}
+
+Exercício 9 (Desafio) - Filas usando LinkedList
+Use LinkedList para simular uma fila de atendimento (FIFO - First In, First Out).
+
+Operações:
+
+Adicionar pessoa à fila (enfileirar)
+Chamar próxima pessoa (desenfileirar) - remove e exibe o nome
+Exibir quantas pessoas estão na fila
+Exibir a fila completa
+Sair
+
+LinkedList possui métodos addLast() (adicionar no final) e removeFirst() (remover do início).
+
+
+import java.util.LinkedList;
+import java.util.Scanner;
+
+public class Exercicio9 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LinkedList<String> fila = new LinkedList<>();
+        int opcao;
+
+        do {
+            System.out.println("\n--- Fila de Atendimento ---");
+            System.out.println("1. Adicionar pessoa à fila");
+            System.out.println("2. Chamar próxima pessoa");
+            System.out.println("3. Quantas pessoas estão na fila?");
+            System.out.println("4. Exibir fila completa");
+            System.out.println("5. Sair");
+            System.out.print("Opção: ");
+            opcao = scanner.nextInt();
+            scanner.nextLine(); 
+
+            switch (opcao) {
+                case 1:
+                    System.out.print("Nome da pessoa: ");
+                    fila.addLast(scanner.nextLine()); // Enfileirar (final)
+                    System.out.println("Pessoa adicionada à fila!");
+                    break;
+                case 2:
+                    if (!fila.isEmpty()) {
+                        String proximo = fila.removeFirst(); // Desenfileirar (início)
+                        System.out.println("Chamando: " + proximo);
+                    } else {
+                        System.out.println("A fila está vazia.");
+                    }
+                    break;
+                case 3:
+                    System.out.println("Pessoas na fila: " + fila.size());
+                    break;
+                case 4:
+                    System.out.println("Fila atual: " + fila);
+                    break;
+                case 5:
+                    System.out.println("Encerrando sistema de fila...");
+                    break;
+                default:
+                    System.out.println("Opção inválida.");
+            }
+        } while (opcao != 5);
+
+        scanner.close();
+    }
+}
+
+Exercício 10 (Super Desafio) - Lista de Tarefas com Arquivo
+Crie um programa de lista de tarefas que salva e carrega as tarefas de um arquivo.
+
+Tarefas:
+
+Ao iniciar, carregar tarefas de um arquivo tarefas.txt
+Operações: adicionar, remover, listar, concluir
+Ao sair, salvar todas as tarefas no arquivo
+Dica: Use FileWriter e BufferedReader para ler/escrever o arquivo, cada tarefa em uma linha.
+
+import java.util.LinkedList;
+import java.util.Scanner;
+
+public class Exercicio9 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LinkedList<String> fila = new LinkedList<>();
+        int opcao;
+
+        do {
+            System.out.println("\n--- Fila de Atendimento ---");
+            System.out.println("1. Adicionar pessoa à fila");
+            System.out.println("2. Chamar próxima pessoa");
+            System.out.println("3. Quantas pessoas estão na fila?");
+            System.out.println("4. Exibir fila completa");
+            System.out.println("5. Sair");
+            System.out.print("Opção: ");
+            opcao = scanner.nextInt();
+            scanner.nextLine(); 
+
+            switch (opcao) {
+                case 1:
+                    System.out.print("Nome da pessoa: ");
+                    fila.addLast(scanner.nextLine()); // Enfileirar (final)
+                    System.out.println("Pessoa adicionada à fila!");
+                    break;
+                case 2:
+                    if (!fila.isEmpty()) {
+                        String proximo = fila.removeFirst(); // Desenfileirar (início)
+                        System.out.println("Chamando: " + proximo);
+                    } else {
+                        System.out.println("A fila está vazia.");
+                    }
+                    break;
+                case 3:
+                    System.out.println("Pessoas na fila: " + fila.size());
+                    break;
+                case 4:
+                    System.out.println("Fila atual: " + fila);
+                    break;
+                case 5:
+                    System.out.println("Encerrando sistema de fila...");
+                    break;
+                default:
+                    System.out.println("Opção inválida.");
+            }
+        } while (opcao != 5);
+
+        scanner.close();
+    }
+}
