@@ -1,0 +1,541 @@
+Exercício 1 (Fácil) - Fila de Números
+Crie uma fila de números inteiros, adicione os números de 1 a 5 e depois remova todos exibindo cada um.
+
+Tarefas:
+
+Criar uma Queue<Integer> usando ArrayDeque ou LinkedList
+Adicionar os números 1, 2, 3, 4, 5 usando offer()
+Remover e exibir cada número usando poll() até a fila ficar vazia
+
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class Exercicio1 {
+    public static void main(String[] args) {
+        Queue<Integer> fila = new LinkedList<>();
+
+        // Adicionar os números 1 a 5
+        for (int i = 1; i <= 5; i++) {
+            fila.offer(i);
+            System.out.println("Adicionado: " + i);
+        }
+
+        System.out.println("\nEsvaziando a fila:");
+        // Remover e exibir cada número
+        while (!fila.isEmpty()) {
+            System.out.println("Removido: " + fila.poll());
+        }
+    }
+}
+
+
+
+Exercício 2 (Fácil) - Fila de Supermercado
+Simule uma fila de supermercado onde 5 clientes entram na fila (use nomes) e depois são atendidos um a um.
+
+Tarefas:
+
+Criar uma Queue<String> para os clientes
+Adicionar 5 nomes de clientes na fila
+Exibir a fila completa
+Atender (remover) um a um, exibindo quem está sendo atendido
+Ao final, exibir quantos clientes foram atendidos
+
+
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class Exercicio2 {
+    public static void main(String[] args) {
+        Queue<String> filaSupermercado = new LinkedList<>();
+
+        // Adicionar 5 clientes
+        filaSupermercado.offer("Ana");
+        filaSupermercado.offer("Carlos");
+        filaSupermercado.offer("Beatriz");
+        filaSupermercado.offer("Daniel");
+        filaSupermercado.offer("Eduardo");
+
+        // Exibir a fila completa
+        System.out.println("Fila inicial: " + filaSupermercado);
+
+        int clientesAtendidos = 0;
+
+        // Atender um a um
+        while (!filaSupermercado.isEmpty()) {
+            String cliente = filaSupermercado.poll();
+            System.out.println("Atendendo cliente: " + cliente);
+            clientesAtendidos++;
+        }
+
+        System.out.println("Total de clientes atendidos: " + clientesAtendidos);
+    }
+}
+
+
+
+Exercício 3 (Médio) - Menu de Atendimento
+Crie um programa que recebe nomes do usuário e os coloca em uma fila. As opções são:
+
+Digitar um nome → adicionar na fila
+Digitar "atender" → remove e exibe o primeiro da fila
+Digitar "fila" → exibe todos os nomes na fila
+Digitar "sair" → encerra o programa
+Tarefas:
+
+Usar Scanner para ler comandos do usuário
+Usar um loop infinito (while(true)) com break para sair
+Para cada comando, executar a operação correspondente na fila
+Tratar os casos de fila vazia (avisar o usuário)
+
+
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class Exercicio3 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Queue<String> fila = new LinkedList<>();
+
+        System.out.println("=== Sistema de Atendimento ===");
+        System.out.println("Comandos: [nome do cliente], 'atender', 'fila', 'sair'");
+
+        while (true) {
+            System.out.print("\nDigite um comando: ");
+            String comando = scanner.nextLine().trim();
+
+            if (comando.equalsIgnoreCase("sair")) {
+                System.out.println("Encerrando o programa...");
+                break;
+            } else if (comando.equalsIgnoreCase("atender")) {
+                if (fila.isEmpty()) {
+                    System.out.println("Aviso: A fila está vazia! Ninguém para atender.");
+                } else {
+                    System.out.println("Atendendo: " + fila.poll());
+                }
+            } else if (comando.equalsIgnoreCase("fila")) {
+                if (fila.isEmpty()) {
+                    System.out.println("A fila está vazia.");
+                } else {
+                    System.out.println("Pessoas na fila: " + fila);
+                }
+            } else if (!comando.isEmpty()) {
+                fila.offer(comando);
+                System.out.println(comando + " entrou na fila.");
+            }
+        }
+        
+        scanner.close(); // Checklist: Fechar o Scanner
+    }
+}
+
+
+
+Exercício 4 (Médio) - PriorityQueue com Números Aleatórios
+Use PriorityQueue com números inteiros. Adicione 10 números aleatórios entre 1 e 100 e depois remova todos. Observe a ordem em que eles saem.
+
+Tarefas:
+
+Importar java.util.PriorityQueue e java.util.Random
+Criar uma PriorityQueue<Integer>
+Adicionar 10 números aleatórios usando offer()
+Exibir a fila (a ordem interna pode parecer estranha)
+Remover e exibir todos os números usando poll()
+Responder: Os números saem na ordem em que foram adicionados? Por quê?
+
+
+import java.util.PriorityQueue;
+import java.util.Random;
+
+public class Exercicio4 {
+    public static void main(String[] args) {
+        PriorityQueue<Integer> filaPrioridade = new PriorityQueue<>();
+        Random random = new Random();
+
+        // Adicionar 10 números aleatórios entre 1 e 100
+        for (int i = 0; i < 10; i++) {
+            filaPrioridade.offer(random.nextInt(100) + 1);
+        }
+
+        // Exibir a representação interna (não necessariamente ordenada)
+        System.out.println("Representação interna da PriorityQueue: " + filaPrioridade);
+
+        System.out.print("Ordem de saída (poll): ");
+        while (!filaPrioridade.isEmpty()) {
+            System.out.print(filaPrioridade.poll() + " ");
+        }
+        System.out.println();
+    }
+}
+
+
+Exercício 5 (Difícil) - Sistema de Atendimento com Duas Filas
+Crie um sistema de atendimento com duas filas:
+
+Fila prioritária (idosos, gestantes, etc.)
+Fila normal
+Regra de atendimento: Atende 2 da fila prioritária, depois 1 da fila normal, e repete.
+
+Tarefas:
+
+Criar duas Queue<String>: filaPrioritaria e filaNormal
+Pré-adicionar alguns nomes em cada fila:
+Prioritária: "Sr. José (80)", "Dona Maria (70)", "Sr. Pedro (65)"
+Normal: "João", "Maria", "Carlos", "Ana", "Marcos"
+Implementar a lógica de atendimento que siga a regra: 2 prioritários → 1 normal → 2 prioritários → 1 normal...
+Quando uma fila acabar, continue atendendo da outra normalmente
+Exibir cada atendimento e no final mostrar quantos foram atendidos de cada fila
+
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class Exercicio5 {
+    public static void main(String[] args) {
+        Queue<String> filaPrioritaria = new LinkedList<>();
+        Queue<String> filaNormal = new LinkedList<>();
+
+        filaPrioritaria.offer("Sr. José (80)");
+        filaPrioritaria.offer("Dona Maria (70)");
+        filaPrioritaria.offer("Sr. Pedro (65)");
+
+        filaNormal.offer("João");
+        filaNormal.offer("Maria");
+        filaNormal.offer("Carlos");
+        filaNormal.offer("Ana");
+        filaNormal.offer("Marcos");
+
+        int totalPrioritario = 0;
+        int totalNormal = 0;
+
+        System.out.println("=== Iniciando Atendimentos ===");
+
+        while (!filaPrioritaria.isEmpty() || !filaNormal.isEmpty()) {
+            // Atende até 2 da fila prioritária
+            for (int i = 0; i < 2; i++) {
+                if (!filaPrioritaria.isEmpty()) {
+                    System.out.println("Atendimento PRIORITÁRIO: " + filaPrioritaria.poll());
+                    totalPrioritario++;
+                }
+            }
+            
+            // Atende 1 da fila normal
+            if (!filaNormal.isEmpty()) {
+                System.out.println("Atendimento NORMAL: " + filaNormal.poll());
+                totalNormal++;
+            }
+        }
+
+        System.out.println("\n=== Resumo ===");
+        System.out.println("Atendimentos Prioritários: " + totalPrioritario);
+        System.out.println("Atendimentos Normais: " + totalNormal);
+    }
+}
+
+
+Exercício 6 (Difícil) - Processador de Tarefas com Prioridade Personalizada
+Crie um sistema de tarefas onde cada tarefa tem:
+
+Nome da tarefa (String)
+Prioridade: 1 (Alta), 2 (Média), 3 (Baixa)
+A tarefa com prioridade 1 deve ser executada primeiro. Se duas tarefas tiverem a mesma prioridade, a que entrou primeiro deve ser executada primeiro.
+
+Tarefas:
+
+Criar uma classe Tarefa com os atributos nome, prioridade e timestamp (ou um contador)
+Implementar Comparable<Tarefa> para ordenar por prioridade (menor primeiro) e depois por ordem de chegada
+Criar uma PriorityQueue<Tarefa>
+Adicionar pelo menos 5 tarefas com prioridades variadas e fora de ordem
+Processar (remover) todas as tarefas e exibir a ordem de execução
+
+import java.util.PriorityQueue;
+
+class Tarefa implements Comparable<Tarefa> {
+    String nome;
+    int prioridade; // 1 (Alta), 2 (Média), 3 (Baixa)
+    int ordemChegada;
+
+    public Tarefa(String nome, int prioridade, int ordemChegada) {
+        this.nome = nome;
+        this.prioridade = prioridade;
+        this.ordemChegada = ordemChegada;
+    }
+
+    @Override
+    public int compareTo(Tarefa outra) {
+        // Primeiro compara pela prioridade (menor número = maior prioridade)
+        if (this.prioridade != outra.prioridade) {
+            return Integer.compare(this.prioridade, outra.prioridade);
+        }
+        // Desempate: quem chegou primeiro
+        return Integer.compare(this.ordemChegada, outra.ordemChegada);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Tarefa[nome=%s, prioridade=%d, chegada=%d]", nome, prioridade, ordemChegada);
+    }
+}
+
+public class Exercicio6 {
+    public static void main(String[] args) {
+        PriorityQueue<Tarefa> filaTarefas = new PriorityQueue<>();
+        int contadorChegada = 1;
+
+        // Adicionando fora de ordem de prioridade
+        filaTarefas.offer(new Tarefa("Limpar cache", 3, contadorChegada++));
+        filaTarefas.offer(new Tarefa("Corrigir bug crítico no login", 1, contadorChegada++));
+        filaTarefas.offer(new Tarefa("Atualizar dependências", 2, contadorChegada++));
+        filaTarefas.offer(new Tarefa("Restaurar backup do banco", 1, contadorChegada++));
+        filaTarefas.offer(new Tarefa("Gerar relatório mensal", 3, contadorChegada++));
+
+        System.out.println("Ordem de Execução das Tarefas:");
+        while (!filaTarefas.isEmpty()) {
+            System.out.println("Executando: " + filaTarefas.poll());
+        }
+    }
+}
+
+Exercício 7 (Desafio) - Fila de Impressão com Cancelamento
+Simule uma fila de impressão onde os usuários podem:
+
+Adicionar documento (nome do documento + nome do usuário)
+Imprimir próximo (remove e exibe o documento)
+Cancelar documento (remove um documento específico da fila, mesmo que não seja o primeiro)
+Exibir fila completa
+Tarefas:
+
+Criar uma classe Documento com atributos: id (auto-incremento), nomeDocumento, usuario
+Usar LinkedList como Queue (pois precisa de acesso a elementos do meio)
+Implementar as 4 operações em um menu
+O cancelamento deve encontrar o documento por id e removê-lo da fila (pesquisar e remover)
+Tratar casos de fila vazia e documento não encontrado
+
+import java.util.LinkedList;
+import java.util.Scanner;
+
+class Documento {
+    private static int contadorId = 1;
+    int id;
+    String nomeDocumento;
+    String usuario;
+
+    public Documento(String nomeDocumento, String usuario) {
+        this.id = contadorId++;
+        this.nomeDocumento = nomeDocumento;
+        this.usuario = usuario;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[ID: %d | Doc: %s | Usuário: %s]", id, nomeDocumento, usuario);
+    }
+}
+
+public class Exercicio7 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        // Usamos LinkedList especificamente pois Queue não tem o método remove(Object) de forma tão explícita 
+        // e precisamos iterar/manipular o meio da fila.
+        LinkedList<Documento> filaImpressao = new LinkedList<>();
+
+        while (true) {
+            System.out.println("\n--- Fila de Impressão ---");
+            System.out.println("1. Adicionar documento");
+            System.out.println("2. Imprimir próximo");
+            System.out.println("3. Cancelar documento");
+            System.out.println("4. Exibir fila");
+            System.out.println("5. Sair");
+            System.out.print("Escolha: ");
+            
+            String opcao = sc.nextLine();
+
+            switch (opcao) {
+                case "1":
+                    System.out.print("Nome do documento: ");
+                    String doc = sc.nextLine();
+                    System.out.print("Nome do usuário: ");
+                    String usr = sc.nextLine();
+                    filaImpressao.offer(new Documento(doc, usr));
+                    System.out.println("Documento adicionado!");
+                    break;
+                case "2":
+                    if (filaImpressao.isEmpty()) {
+                        System.out.println("Fila vazia! Nada para imprimir.");
+                    } else {
+                        System.out.println("Imprimindo: " + filaImpressao.poll());
+                    }
+                    break;
+                case "3":
+                    System.out.print("Digite o ID do documento para cancelar: ");
+                    try {
+                        int idCancelar = Integer.parseInt(sc.nextLine());
+                        boolean removido = false;
+                        for (Documento d : filaImpressao) {
+                            if (d.id == idCancelar) {
+                                filaImpressao.remove(d);
+                                System.out.println("Documento " + d.nomeDocumento + " cancelado com sucesso!");
+                                removido = true;
+                                break;
+                            }
+                        }
+                        if (!removido) System.out.println("Erro: ID não encontrado.");
+                    } catch (NumberFormatException e) {
+                        System.out.println("Erro: ID inválido.");
+                    }
+                    break;
+                case "4":
+                    if (filaImpressao.isEmpty()) {
+                        System.out.println("A fila de impressão está vazia.");
+                    } else {
+                        System.out.println("Fila atual:");
+                        for (Documento d : filaImpressao) System.out.println(d);
+                    }
+                    break;
+                case "5":
+                    System.out.println("Desligando impressora...");
+                    sc.close();
+                    return;
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        }
+    }
+}
+
+
+Exercício 8 (Desafio) - Call Center com Níveis de Atendimento
+Simule um call center com 3 níveis de atendimento:
+
+Nível 1 (primeiro atendimento)
+Nível 2 (escalação técnica)
+Nível 3 (escalação avançada)
+Regras:
+
+As chamadas entram no Nível 1
+Se não for resolvida no Nível 1, vai para o Nível 2
+Se não for resolvida no Nível 2, vai para o Nível 3
+Cada nível demora um "tempo" diferente para tentar resolver
+No final, exibir estatísticas
+Tarefas:
+
+Criar uma classe Chamada com: id, descricao, nivelAtual
+Criar 3 filas (uma para cada nível)
+Adicionar 5 chamadas na fila do Nível 1
+Simular o processamento:
+Atender chamada do Nível 1 → se resolvida (random 70%), finaliza; senão, vai para Nível 2
+Atender chamada do Nível 2 → se resolvida (random 50%), finaliza; senão, vai para Nível 3
+Atender chamada do Nível 3 → sempre resolvida (100%)
+Contar quantas chamadas foram resolvidas em cada nível
+Exibir estatísticas finais
+
+
+
+Exercício 8 (Desafio) - Call Center com Níveis de Atendimento
+Simule um call center com 3 níveis de atendimento:
+
+Nível 1 (primeiro atendimento)
+Nível 2 (escalação técnica)
+Nível 3 (escalação avançada)
+Regras:
+
+As chamadas entram no Nível 1
+Se não for resolvida no Nível 1, vai para o Nível 2
+Se não for resolvida no Nível 2, vai para o Nível 3
+Cada nível demora um "tempo" diferente para tentar resolver
+No final, exibir estatísticas
+Tarefas:
+
+Criar uma classe Chamada com: id, descricao, nivelAtual
+Criar 3 filas (uma para cada nível)
+Adicionar 5 chamadas na fila do Nível 1
+Simular o processamento:
+Atender chamada do Nível 1 → se resolvida (random 70%), finaliza; senão, vai para Nível 2
+Atender chamada do Nível 2 → se resolvida (random 50%), finaliza; senão, vai para Nível 3
+Atender chamada do Nível 3 → sempre resolvida (100%)
+Contar quantas chamadas foram resolvidas em cada nível
+Exibir estatísticas finais
+
+
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Random;
+
+class Chamada {
+    int id;
+    String descricao;
+    int nivelAtual;
+
+    public Chamada(int id, String descricao) {
+        this.id = id;
+        this.descricao = descricao;
+        this.nivelAtual = 1;
+    }
+}
+
+public class Exercicio8 {
+    public static void main(String[] args) {
+        Queue<Chamada> nivel1 = new LinkedList<>();
+        Queue<Chamada> nivel2 = new LinkedList<>();
+        Queue<Chamada> nivel3 = new LinkedList<>();
+        Random rand = new Random();
+
+        int resolvidasN1 = 0, resolvidasN2 = 0, resolvidasN3 = 0;
+
+        // Adicionando 5 chamadas iniciais no Nível 1
+        for (int i = 1; i <= 5; i++) {
+            nivel1.offer(new Chamada(i, "Problema técnico " + i));
+        }
+
+        System.out.println("=== Iniciando Turno no Call Center ===\n");
+
+        // Processando Nível 1
+        while (!nivel1.isEmpty()) {
+            Chamada c = nivel1.poll();
+            System.out.println("Nível 1 atendendo chamada #" + c.id);
+            if (rand.nextInt(100) < 70) { // 70% de chance de sucesso
+                System.out.println(" -> Resolvida no Nível 1!");
+                resolvidasN1++;
+            } else {
+                System.out.println(" -> Escalonada para o Nível 2.");
+                c.nivelAtual = 2;
+                nivel2.offer(c);
+            }
+        }
+
+        // Processando Nível 2
+        System.out.println("\n--- Processando Nível 2 ---");
+        while (!nivel2.isEmpty()) {
+            Chamada c = nivel2.poll();
+            System.out.println("Nível 2 atendendo chamada #" + c.id);
+            if (rand.nextInt(100) < 50) { // 50% de chance de sucesso
+                System.out.println(" -> Resolvida no Nível 2!");
+                resolvidasN2++;
+            } else {
+                System.out.println(" -> Escalonada para o Nível 3 (Avançado).");
+                c.nivelAtual = 3;
+                nivel3.offer(c);
+            }
+        }
+
+        // Processando Nível 3
+        System.out.println("\n--- Processando Nível 3 ---");
+        while (!nivel3.isEmpty()) {
+            Chamada c = nivel3.poll();
+            System.out.println("Nível 3 atendendo chamada #" + c.id);
+            System.out.println(" -> Resolvida no Nível 3 (100% de eficácia)!");
+            resolvidasN3++;
+        }
+
+        // Estatísticas
+        System.out.println("\n=== Estatísticas Finais ===");
+        System.out.println("Resolvidas no Nível 1: " + resolvidasN1);
+        System.out.println("Resolvidas no Nível 2: " + resolvidasN2);
+        System.out.println("Resolvidas no Nível 3: " + resolvidasN3);
+        System.out.println("Total de chamadas: " + (resolvidasN1 + resolvidasN2 + resolvidasN3));
+    }
+}
+
